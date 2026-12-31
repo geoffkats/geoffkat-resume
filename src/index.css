@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-passport-navy: #27386b;
+  --color-passport-royal: #3d51ec;
+  --color-passport-paper: #f2eee5;
+  --color-passport-stone: #e6e2d9;
+  --color-passport-coral: #ee6f6e;
+  --color-passport-ochre: #f2ce4e;
+  --color-passport-mint: #71cfa8;
+  --color-passport-crimson: #cb444d;
+  --color-passport-ink: #1b1b19;
+  --color-mat-green: #2c6546;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile cotton paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(30, 25, 18, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 255, 0.25) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.paper-speckle-dark {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(10, 14, 40, 0.08) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Subtle gutter shadow for realistic open passport book */
+.gutter-left {
+  background: linear-gradient(
+    to left,
+    rgba(22, 18, 12, 0.18) 0%,
+    rgba(22, 18, 12, 0.07) 4%,
+    rgba(22, 18, 12, 0.015) 11%,
+    transparent 20%
+  );
+}
+
+.gutter-right {
+  background: linear-gradient(
+    to right,
+    rgba(22, 18, 12, 0.2) 0%,
+    rgba(22, 18, 12, 0.07) 4%,
+    rgba(22, 18, 12, 0.015) 12%,
+    transparent 22%
+  );
+}
+
+/* Subtle foil sheen on leather cover text */
+.foil-text {
+  background: linear-gradient(
+    145deg,
+    #dde6f7 0%,
+    #a9b9d8 35%,
+    #f0f4fc 55%,
+    #8fa4ca 85%,
+    #cad7f0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(12, 20, 48, 0.75));
+}
+
+/* Realistic scalloped postage stamp border using CSS mask */
+.stamp-perforated {
+  position: relative;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+/* Gold embossed circular seal */
+.gold-seal {
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      #b48a28 0deg 6deg,
+      #e5c65b 6deg 12deg
+    );
+  box-shadow:
+    inset 0 2px 5px rgba(255, 248, 210, 0.7),
+    inset 0 -3px 6px rgba(98, 68, 10, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.gold-seal-inner {
+  background: radial-gradient(circle at 32% 28%, #f4dc7a 0%, #c89d34 62%, #8e6715 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 250, 224, 0.75),
+    inset 0 -1px 3px rgba(80, 54, 8, 0.6);
+}
+
+/* Smooth passport turn animation (compositor-only) */
+@keyframes spreadEnterNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-5deg) translateX(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+@keyframes spreadEnterPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(5deg) translateX(-18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+.animate-spread-next {
+  animation: spreadEnterNext 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spread-prev {
+  animation: spreadEnterPrev 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spread-next,
+  .animate-spread-prev {
+    animation: none;
+  }
+}
+
+/* Clean scrollbars inside inner scrollable ledger/modal surfaces */
+.passport-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.passport-scroll::-webkit-scrollbar-thumb {
+  background: rgba(27, 27, 25, 0.2);
+  border-radius: 999px;
+}
+.passport-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide native cursor only when custom fine-pointer passport cursor is active */
+@media (pointer: fine) {
+  html.passport-custom-cursor,
+  html.passport-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Crisp printable CV output */
+@media print {
+  html.passport-custom-cursor,
+  html.passport-custom-cursor * {
+    cursor: auto !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+}

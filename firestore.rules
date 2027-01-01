@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable validation primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidStamp(data) {
+      return data.keys().hasAll(['name', 'city', 'note', 'color', 'tilt', 'createdAt'])
+        && data.keys().hasOnly(['name', 'city', 'note', 'color', 'tilt', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 20
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 20
+        && data.note is string && data.note.size() <= 60
+        && data.color is string && data.color in ['cobalt', 'crimson', 'emerald', 'charcoal']
+        && (data.tilt is int || data.tilt is float) && data.tilt >= -12 && data.tilt <= 12
+        && data.createdAt is timestamp;
+    }
+
+    // Public append-only non-PII 2027 community passport stamps
+    match /stamps/{stampId} {
+      allow get: if isValidId(stampId)
+        && resource.data.color in ['cobalt', 'crimson', 'emerald', 'charcoal'];
+
+      allow list: if resource.data.color in ['cobalt', 'crimson', 'emerald', 'charcoal'];
+
+      allow create: if isValidId(stampId)
+        && isValidStamp(incoming())
+        && incoming().createdAt == request.time;
+
+      // Append-only: visitors cannot edit or delete existing stamps
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

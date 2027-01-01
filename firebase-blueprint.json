@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Stamp": {
+      "title": "Stamp",
+      "description": "A public community passport stamp left on Kato Geoffrey's 2027 guestbook page. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Display name or handle shown on the rubber ink stamp."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Short city or origin label shown in the stamp header."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Optional short 2027 note or cheer."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["cobalt", "crimson", "emerald", "charcoal"],
+          "description": "Ink pad color for rendering the stamp."
+        },
+        "tilt": {
+          "type": "number",
+          "description": "Stamp rotation angle in degrees between -12 and 12."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the stamp was placed (must match request.time)."
+        }
+      },
+      "required": ["name", "city", "note", "color", "tilt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stamps/{stampId}": {
+      "schema": { "$ref": "#/entities/Stamp" },
+      "description": "Public append-only collection of 2027 community passport stamps (non-PII)."
+    }
+  }
+}

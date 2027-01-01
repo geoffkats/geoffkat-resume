@@ -25,6 +25,8 @@ import {
   Spread09Credentials,
   Spread10Exit,
 } from './components/spreads/SpreadsB';
+import { Spread2026Archive } from './components/spreads/Spread2026Archive';
+import { Spread2027Goals } from './components/spreads/Spread2027Goals';
 import { CHAPTERS, PROFILE } from './data/cvData';
 
 const TOTAL_PAGES = CHAPTERS.length; // 0..11
@@ -68,6 +70,8 @@ export default function App() {
         return;
       }
       if (selectedItem || printOpen || contactOpen) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         goTo(page + 1);
@@ -124,13 +128,17 @@ export default function App() {
       case 9:
         return <Spread09Credentials />;
       case 10:
+        return <Spread2026Archive />;
+      case 11:
+        return <Spread2027Goals />;
+      case 12:
         return (
           <Spread10Exit
             onCopy={handleCopy}
             onOpenPrintCv={() => setPrintOpen(true)}
           />
         );
-      case 11:
+      case 13:
       default:
         return <BackCover onRestart={() => goTo(0)} />;
     }
@@ -162,7 +170,7 @@ export default function App() {
         <div className="flex flex-col items-center gap-1 py-2">
           {CHAPTERS.map((ch) => {
             const active = page === ch.id;
-            const short = ch.id === 0 ? 'F' : ch.id === 11 ? 'B' : String(ch.id).padStart(2, '0');
+            const short = ch.id === 0 ? 'F' : ch.id === TOTAL_PAGES - 1 ? 'B' : String(ch.id).padStart(2, '0');
             return (
               <button
                 key={ch.id}
@@ -171,7 +179,7 @@ export default function App() {
                 title={`${ch.badge} · ${ch.label}`}
                 aria-label={`Go to ${ch.label}`}
                 data-cursor={short}
-                className={`group flex h-6 cursor-pointer items-center gap-1.5 rounded px-1.5 font-mono text-[9px] font-bold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2ce4e] ${
+                className={`group flex h-5 cursor-pointer items-center gap-1.5 rounded px-1.5 font-mono text-[9px] font-bold tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2ce4e] ${
                   active
                     ? 'bg-[#f2ce4e] text-[#14261c] shadow-sm scale-105'
                     : 'text-[#e6f6ec]/65 hover:bg-white/10 hover:text-[#f2eee5]'

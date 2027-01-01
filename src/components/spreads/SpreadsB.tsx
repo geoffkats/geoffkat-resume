@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, Printer } from 'lucide-react';
 import {
+  ASSETS,
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
@@ -461,23 +462,23 @@ export function Spread09Credentials() {
           </div>
 
           {/* 2×2 official passport visa stamps */}
-          <div className="my-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5 py-3 md:pr-5">
+          <div className="my-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-1 md:pr-5">
             {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={cert.id}
-                className="flex flex-col justify-between rounded-[8px] border-2 border-dashed border-[#1b1b19]/25 bg-[#ebe6da]/75 p-3.5"
+                className="flex flex-col justify-between rounded-[8px] border-2 border-dashed border-[#1b1b19]/25 bg-[#ebe6da]/75 p-3"
               >
                 <div className="flex items-center justify-between font-mono text-[8px] font-bold tracking-wider text-[#3d51ec]">
                   <span>{cert.code}</span>
                   <span>{cert.year}</span>
                 </div>
-                <div className="mt-2 font-display text-lg font-extrabold leading-tight text-[#1b1b19]">
+                <div className="mt-1.5 font-display text-[17px] font-extrabold leading-tight text-[#1b1b19]">
                   {cert.title}
                 </div>
-                <div className="mt-1 font-serif text-[11px] text-[#1b1b19]/75">
+                <div className="mt-0.5 font-serif text-[10.5px] text-[#1b1b19]/75">
                   {cert.issuer}
                 </div>
-                <div className="mt-2 flex justify-end">
+                <div className="mt-1.5 flex justify-end">
                   <span
                     className={`font-mono text-[7px] font-bold uppercase tracking-widest ${
                       idx === 3 ? 'text-[#1b1b19]/55' : 'text-[#cb444d]'
@@ -488,6 +489,25 @@ export function Spread09Credentials() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Real DEV.to community & challenge badges strip */}
+          <div className="mb-2 md:mr-5 overflow-hidden rounded-[8px] border border-[#1b1b19]/15 bg-white p-1.5 shadow-xs">
+            <div className="flex items-center justify-between px-1 pb-1 font-mono text-[7.5px] font-bold tracking-[0.14em] text-[#1b1b19]/65 uppercase">
+              <span>DEV.to Badges · Challenges &amp; Streaks</span>
+              <span className="text-[#3d51ec]">9 Earned</span>
+            </div>
+            <div
+              className="relative w-full overflow-hidden rounded-[4px] bg-white"
+              style={{ aspectRatio: '9.4 / 1' }}
+            >
+              <img
+                src={ASSETS.devBadges}
+                alt="Kato Geoffrey's 9 earned DEV.to community and challenge badges including GitHub Copilot CLI Challenge"
+                referrerPolicy="no-referrer"
+                className="block w-[114%] max-w-none h-auto -ml-[5.5%] -mt-[2.2%]"
+              />
+            </div>
           </div>
 
           <div className="flex items-center justify-between border-t border-[#1b1b19]/15 pt-3 md:pr-5">
@@ -540,7 +560,7 @@ export function Spread10Exit({
       left={
         <div className="flex h-full flex-col justify-between">
           <div>
-            <SpreadKicker num="10" label="EXIT 2026" />
+            <SpreadKicker num="12" label="EXIT 2026" />
             <h2 className="mt-2 font-serif text-3xl leading-[1.08] text-[#1b1b19]">
               Your record,
               <br />

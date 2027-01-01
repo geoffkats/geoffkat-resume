@@ -4,6 +4,7 @@ export const ASSETS = {
   postcardEntebbe: '/src/assets/images/postcard_entebbe_1798728589729.jpg',
   stickerBadge: '/src/assets/images/sticker_builder_badge_1798728589630.jpg',
   cuttingMat: '/src/assets/images/cutting_mat_backdrop_1798728589717.jpg',
+  devBadges: '/assets/aistudio/image_ef1577e2.png',
 } as const;
 
 export const PROFILE = {
@@ -15,7 +16,7 @@ export const PROFILE = {
   tagline: 'Python · FastAPI · Laravel · PHP · React · PostgreSQL · API Design · Payments · Docker · Linux',
   span: '2021 – Present',
   email: 'katogeoffreyg@gmail.com',
-  phone: '+256 742 972 689',
+  phone: '+256 792 970 688',
   location: 'Entebbe, Uganda',
   github: 'https://github.com/geoffkats',
   githubDisplay: 'github.com/geoffkats',
@@ -440,6 +441,24 @@ export const FOOTPRINT_MATRIX = [
   { year: '2026', cells: [3, 2, 3, 3, 3, 3, 2, 3, 3, 3, 4, 3], note: 'Stanford, Cisco ×3, SignalForge, Christos Rhema ×4' },
 ] as const;
 
+export const ARCHIVE_2026 = [
+  { id: 'detective-cli', month: 'JAN 2026', title: 'Detective CLI · DEV Challenge', detail: 'Published “Detective: A Digital Forensics CLI Built with GitHub Copilot CLI” (#devchallenge · #githubcopilot · 13 reactions).' },
+  { id: 'stanford', month: '2026', title: 'Stanford Code in Place', detail: 'Completed the Stanford University Python Programming Certification while shipping production client systems.' },
+  { id: 'cisco', month: '2026', title: 'Cisco Triple Credential', detail: 'Earned Python Essentials 2 (OpenEDG), Introduction to Cybersecurity, and HTML Essentials certifications.' },
+  { id: 'signalforge', month: '2026', title: 'SignalForge ML Milestone', detail: 'Raised Random Forest compound-to-gene accuracy to 71% with noise filtering, feature restoration, and JWT/Docker serving.' },
+  { id: 'clerk-speed', month: '2026', title: 'Clerk AI & Speed Detector', detail: 'Packaged Clerk AI agent (FastAPI, Docker, MCP, Mobile Money tooling) and started Python 3.12 Speed Detector rewrite.' },
+  { id: 'christos', month: 'NOV 2026', title: 'Christos Rhema Ecosystem ×4', detail: 'Launched multi-property Laravel platform linking Church, Rhema College, Rhema Publishing & Woman of Substance.' },
+] as const;
+
+export const GOALS_2027 = [
+  { id: 'ai-agents', code: 'G1', title: 'Ship Production AI Agents', target: 'Take Clerk & MCP workflows from prototype into live business automation with Google Workspace and Mobile Money tools.' },
+  { id: 'open-source', code: 'G2', title: 'Grow Public Python Packages', target: 'Finish Speed Detector v1 with full pytest coverage, strict typing, CI releases, and reproducible FastAPI dashboards.' },
+  { id: 'degree', code: 'G3', title: 'Advance BSc Computer Science', target: 'Keep continuous momentum at University of the People (expected 2028) while mentoring Code Academy learners.' },
+  { id: 'saas', code: 'G4', title: 'Scale East African SaaS', target: 'Expand payroll (NSSF/PAYE/LST), LMS, and booking infrastructure serving more teams across Uganda & beyond.' },
+  { id: 'writing', code: 'G5', title: 'Publish Engineering Notes', target: 'Write technical posts sharing real Laravel, FastAPI, PostgreSQL, and Mobile Money lessons from production.' },
+  { id: 'cloud', code: 'G6', title: 'Deepen Cloud & Reliability', target: 'Standardize Docker, Cloud Run, observability, and automated backups across all 11+ live production platforms.' },
+] as const;
+
 export const CHAPTERS = [
   { id: 0, label: 'Cover', badge: 'FRONT' },
   { id: 1, label: 'Identity', badge: 'Nº 01' },
@@ -451,6 +470,8 @@ export const CHAPTERS = [
   { id: 7, label: 'Live URLs', badge: 'Nº 07' },
   { id: 8, label: 'Projects', badge: 'Nº 08' },
   { id: 9, label: 'Credentials', badge: 'Nº 09' },
-  { id: 10, label: 'Exit 2026', badge: 'Nº 10' },
-  { id: 11, label: 'Back', badge: 'BACK' },
+  { id: 10, label: '2026 Archive', badge: 'Nº 10' },
+  { id: 11, label: '2027 Goals', badge: 'Nº 11' },
+  { id: 12, label: 'Exit 2026', badge: 'Nº 12' },
+  { id: 13, label: 'Back', badge: 'BACK' },
 ] as const;
